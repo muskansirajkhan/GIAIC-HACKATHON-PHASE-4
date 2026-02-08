@@ -1,0 +1,67 @@
+# Default values for todo-frontend
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Number of frontend replicas
+replicaCount: 2
+
+# Image configuration
+image:
+  repository: todo-frontend
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: "latest"
+
+# Image pull secrets
+imagePullSecrets: []
+
+# Name override
+nameOverride: ""
+
+# Full name override
+fullnameOverride: ""
+
+# Service configuration
+service:
+  type: NodePort
+  port: 3000
+  nodePort: 30080  # Specific nodePort for frontend
+
+# Resource limits and requests
+resources:
+  limits:
+    cpu: 300m
+    memory: 256Mi
+  requests:
+    cpu: 100m
+    memory: 128Mi
+
+# Node selector
+nodeSelector: {}
+
+# Tolerations
+tolerations: []
+
+# Affinity
+affinity: {}
+
+# Environment variables
+env:
+  - name: NEXT_PUBLIC_API_URL
+    value: "http://todo-backend-service:8000"  # Default backend service URL
+
+# Liveness probe configuration
+livenessProbe:
+  httpGet:
+    path: /
+    port: 3000
+  initialDelaySeconds: 30
+  periodSeconds: 10
+
+# Readiness probe configuration
+readinessProbe:
+  httpGet:
+    path: /
+    port: 3000
+  initialDelaySeconds: 5
+  periodSeconds: 5

@@ -1,0 +1,98 @@
+# Default values for todo-backend
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Number of backend replicas
+replicaCount: 2
+
+# Image configuration
+image:
+  repository: todo-backend
+  pullPolicy: IfNotPresent
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: "latest"
+
+# Image pull secrets
+imagePullSecrets: []
+
+# Name override
+nameOverride: ""
+
+# Full name override
+fullnameOverride: ""
+
+# Service configuration
+service:
+  type: ClusterIP
+  port: 8000
+
+# Resource limits and requests
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+# Node selector
+nodeSelector: {}
+
+# Tolerations
+tolerations: []
+
+# Affinity
+affinity: {}
+
+# Environment variables
+env:
+  - name: DATABASE_URL
+    valueFrom:
+      secretKeyRef:
+        name: {{ include "todo-backend.fullname" . }}-postgres-secret
+        key: database_url
+  - name: BETTER_AUTH_SECRET
+    valueFrom:
+      secretKeyRef:
+        name: {{ include "todo-backend.fullname" . }}-auth-secret
+        key: secret
+  - name: FRONTEND_URL
+    value: "http://{{ include "todo-frontend.fullname" . }}-service:{{ .Values.service.port }}"
+
+# Liveness probe configuration
+livenessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 30
+  periodSeconds: 10
+
+# Readiness probe configuration
+readinessProbe:
+  httpGet:
+    path: /health
+    port: 8000
+  initialDelaySeconds: 5
+  periodSeconds: 5
+
+# Database configuration
+database:
+  host: postgres-service
+  port: 5432
+  name: todo_app
+
+# Authentication configuration
+auth:
+  secret: "your-super-secret-jwt-key-here"
+
+# PostgreSQL configuration
+postgres:
+  auth:
+    username: "postgres"
+    password: "password"
+    databaseUrl: "postgresql://postgres:password@postgres-service:5432/todo_app"
+
+# Additional configuration
+config:
+  apiVersion: "v1"
+  projectName: "Todo Management API"

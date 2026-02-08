@@ -1,0 +1,18 @@
+# ConfigMap for the Todo application
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: todo-app
+data:
+  # Backend configuration
+  BACKEND_PORT: "8000"
+  API_VERSION: "v1"
+  PROJECT_NAME: "Todo Management API"
+  
+  # Frontend configuration
+  FRONTEND_PORT: "3000"
+  
+  # Database configuration
+  DB_NAME: "todo_app"
+  DB_PORT: "5432"

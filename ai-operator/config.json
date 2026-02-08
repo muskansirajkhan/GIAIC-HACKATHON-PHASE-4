@@ -1,0 +1,36 @@
+{
+  "cluster_config": {
+    "namespace": "todo-app",
+    "context": "",
+    "api_server": ""
+  },
+  "ai_config": {
+    "model": "gpt-3.5-turbo",
+    "temperature": 0.1,
+    "max_tokens": 500
+  },
+  "logging": {
+    "level": "INFO",
+    "format": "%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    "file": "./logs/ai_operator.log"
+  },
+  "monitoring": {
+    "enabled": true,
+    "metrics_endpoint": "/metrics",
+    "scrape_interval": 30
+  },
+  "scaling_rules": {
+    "cpu_threshold_high": 80,
+    "cpu_threshold_low": 30,
+    "memory_threshold_high": 85,
+    "memory_threshold_low": 25,
+    "min_replicas": {
+      "frontend": 1,
+      "backend": 1
+    },
+    "max_replicas": {
+      "frontend": 10,
+      "backend": 10
+    }
+  }
+}
